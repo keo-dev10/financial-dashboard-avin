@@ -57,7 +57,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px
 .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--s1),#7a5cf0 60%,var(--s3));display:grid;place-items:center;box-shadow:0 6px 16px rgba(42,120,214,.4)}
 .logo svg{width:18px;height:18px}
 .nav{display:flex;flex-direction:column;gap:4px}
-.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;color:var(--fg2);text-decoration:none;font-weight:500;transition:background .2s,color .2s}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--fg2);text-decoration:none;font-weight:500;transition:background .2s,color .2s}
 .nav a svg{width:19px;height:19px;flex:none}
 .nav a:hover{background:var(--accent-soft);color:var(--fg)}
 .nav a[aria-current="page"]{background:var(--glass-strong);color:var(--fg);font-weight:700;box-shadow:0 4px 14px rgba(40,70,140,.12),var(--glass-hi)}
@@ -147,6 +147,13 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px
 .tip .n{border-top:1px solid var(--grid);margin-top:4px;padding-top:4px}
 table{width:100%;border-collapse:collapse}
 .tbl{overflow-x:auto}
+.tbl{scrollbar-width:thin;scrollbar-color:var(--track) transparent}
+.tbl::-webkit-scrollbar{height:6px}
+.tbl::-webkit-scrollbar-track{background:transparent}
+.tbl::-webkit-scrollbar-thumb{background:var(--track);border-radius:6px}
+.tbl::-webkit-scrollbar-thumb:hover{background:var(--fg3)}
+#v-dashboard .tbl td:first-child{white-space:normal;min-width:150px}
+#v-dashboard .tbl th,#v-dashboard .tbl td{padding-inline:8px}
 th,td{text-align:right;padding:9px 10px;font-size:13px;border-bottom:1px solid var(--grid);white-space:nowrap}
 th{color:var(--fg3);font-weight:500;font-size:12px}
 td.num,th.num{text-align:left;font-variant-numeric:tabular-nums}
@@ -218,8 +225,10 @@ html,body,.donut,.donut *,.cat,#chart,#chart *{-webkit-tap-highlight-color:rgba(
 .field label{font-size:12.5px;color:var(--fg2);font-weight:500}
 .inp{height:42px;width:100%;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--fg);font:inherit;padding-inline:12px;min-width:0}
 .inp::placeholder{color:var(--fg3)}
-.inp.sel{width:auto;padding-inline:10px}
-.btn{height:42px;padding:0 20px;border-radius:13px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,filter .2s}
+.inp.sel{width:auto}
+select.inp{-webkit-appearance:none;appearance:none;cursor:pointer;padding-inline:14px 38px;background-repeat:no-repeat;background-position:left 14px center;background-size:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239aa4c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+select.inp option{background:var(--bg2,#1a2040);color:var(--fg)}
+.btn{height:42px;padding:0 20px;border-radius:10px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,filter .2s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .btn.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--fg)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -347,6 +356,7 @@ button.user:hover{background:var(--glass-strong)}
   .row2,.row3,.grid2{gap:16px}.kpis,.grid3,.cols2{gap:16px}
   #v-transactions .tbl table{min-width:600px}
 }
+@media (min-width:641px) and (max-width:1180px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   body{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
   .top{gap:10px}
@@ -357,6 +367,8 @@ button.user:hover{background:var(--glass-strong)}
   .kpi .val{font-size:21px}.kpi .cu{font-size:21px}
   .kpi{padding:14px}
   .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #v-cards .grid3{grid-template-columns:minmax(0,1fr);gap:14px}
+  #v-cards .ccard{width:100%;max-width:none}
   .head{flex-wrap:wrap;gap:10px}
   .chips{flex-wrap:wrap}
   .filters{width:100%}.filters .inp.sel{flex:1 1 40%}.filters .btn{flex:1 1 100%}
